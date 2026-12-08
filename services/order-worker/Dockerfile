@@ -17,7 +17,7 @@ FROM python:3.12-slim
 
 # librdkafka's runtime .so is still needed even though the C headers aren't
 RUN apt-get update \
-    && apt-get install -y --only-upgrade apt libapt-pkg7.0 \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
     librdkafka1 \
     && rm -rf /var/lib/apt/lists/* \
