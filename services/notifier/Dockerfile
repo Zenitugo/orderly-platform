@@ -12,10 +12,10 @@ FROM node:22-slim
 WORKDIR /app
 
 # Fix Debian APT security vulnerabilities
-RUN apt-get -o Acquire::Retries=0 update \
-    && apt-get -o Acquire::Retries=0 install -y --only-upgrade \
-        apt \
-        libapt-pkg6.0 \
+#RUN apt-get -o Acquire::Retries=0 update \ && apt-get -o Acquire::Retries=0 install -y --only-upgrade \ apt \ libapt-pkg6.0 \
+
+RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
