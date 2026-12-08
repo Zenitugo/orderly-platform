@@ -93,6 +93,7 @@ jobs:
             "orderly-logstash-config 300"
             "orderly-otel-collector 300"
             "orderly-jaeger 300"
+            "orderly-api-gateway 300"
           )
 
           for entry in "${apps[@]}"; do
