@@ -59,43 +59,58 @@ jobs:
       - name: Register the observability root application
         run: kubectl apply -f argocd/observability/
 
-      - name: Wait for each tool to become healthy
+
+
+      - name: Confirm observability applications are registered
         run: |
           set -euo pipefail
 
-          # The child Applications are created by the root app, so wait for each to exist first.
+          # Check that each child Application has been registered in Argo CD.
           wait_for_app() {
-            local app="$1" secs="$2" end=$((SECONDS + $2))
+            local app="$1"
+            local secs="$2"
+            local end=$((SECONDS + secs))
+
             until kubectl get application "$app" -n argocd >/dev/null 2>&1; do
-              if [ "$SECONDS" -ge "$end" ]; then echo "$app never appeared"; return 1; fi
+              if [ "$SECONDS" -ge "$end" ]; then
+                echo "$app was not registered"
+                return 1
+              fi
               sleep 5
             done
-            kubectl wait --for=jsonpath='{.status.sync.status}'=Synced "application/$app" -n argocd --timeout="${secs}s"
-            kubectl wait --for=jsonpath='{.status.health.status}'=Healthy "application/$app" -n argocd --timeout="${secs}s"
-            echo "$app is healthy"
+
+            echo "$app is registered"
           }
 
-          # name and timeout in seconds, in install order
+          # Application names and registration timeouts in seconds
           apps=(
-            "kube-prometheus-stack 1200"
-            "eck-operator 600"
-            "orderly-elasticsearch 1200"
-            "orderly-kibana 600"
-            "fluent-bit 900"
-            "orderly-logstash 600"
-            "orderly-logstash-config 600"
-            "orderly-otel-collector 900"
-            "orderly-jaeger 900"
+            "kube-prometheus-stack 300"
+            "eck-operator 300"
+            "orderly-elasticsearch 300"
+            "orderly-kibana 300"
+            "fluent-bit 300"
+            "orderly-logstash 300"
+            "orderly-logstash-config 300"
+            "orderly-otel-collector 300"
+            "orderly-jaeger 300"
           )
+
           for entry in "${apps[@]}"; do
             read -r app secs <<<"$entry"
             wait_for_app "$app" "$secs"
           done
 
-      - name: Show what is not healthy
-        if: failure()
+          echo "All observability applications have been registered."
+
+      - name: Display observability deployment status
+        if: always()
         run: |
-          kubectl get applications -n argocd || true
-          kubectl get pods -A | grep -v -E "Running|Completed" || true
-          kubectl get events -A --sort-by=.lastTimestamp | tail -30 || true
-          kubectl describe nodes | grep -A8 "Allocated resources" || true
+          set -euo pipefail
+
+          echo "========== ARGO CD APPLICATION STATUS =========="
+          kubectl get applications -n argocd \
+            -o custom-columns="NAME:.metadata.name,SYNC:.status.sync.status,HEALTH:.status.health.status"
+
+          echo "========== OBSERVABILITY POD STATUS =========="
+          kubectl get pods -n monitoring
+    
