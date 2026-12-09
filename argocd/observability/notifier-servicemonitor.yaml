@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: orderly-notifier
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  namespaceSelector:
+    matchNames:
+      - orderly
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: notifier
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
