@@ -38,6 +38,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: order-worker-helm-frontend
+                name: frontend
                 port:
                   number: 8080
