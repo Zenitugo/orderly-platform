@@ -11,5 +11,10 @@ spec:
       targetPort: http
       protocol: TCP
       name: http
+    
+    - port: {{ .Values.nginxExporter.port }}
+      targetPort: metrics
+      protocol: TCP
+      name: metrics
   selector:
     {{- include "helm-frontend.selectorLabels" . | nindent 4 }}
