@@ -50,6 +50,15 @@ spec:
           volumeMounts:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+        - name: nginx-exporter
+          image: "{{ .Values.nginxExporter.image.repository }}:{{ .Values.nginxExporter.image.tag }}"
+          imagePullPolicy: {{ .Values.nginxExporter.image.pullPolicy }}
+          args:
+            - --nginx.scrape-uri={{ .Values.nginxExporter.scrapeUri }}
+          ports:
+            - name: metrics
+              containerPort: {{ .Values.nginxExporter.port }}
+              protocol: TCP
       {{- with .Values.volumes }}
       volumes:
         {{- toYaml . | nindent 8 }}
