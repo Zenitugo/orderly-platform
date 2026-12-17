@@ -386,7 +386,17 @@ The CD script automatically starts to run at the completion of the CI script.
 ### 6. Verify Deployment Through Argo CD
 Once the application images have been published and the Git-managed Helm configuration references the correct images, verify that Argo CD reconciles the application deployments.
 
-Check the Kubernetes workloads:
+**Access the Argo CD dashboard**
+
+Port-forward the Argo CD server service to access the dashboard locally:
+
+`kubectl port-forward svc/argocd-server -n argocd 8081:443`
+
+Keep the terminal session open and access the dashboard at:
+
+`http://localhost:8081`
+
+**Check the Kubernetes workloads:**
 
 ```bash
 kubectl get pods -n orderly
