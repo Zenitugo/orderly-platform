@@ -75,7 +75,7 @@ flowchart TD
 
 The diagram represents the intended architecture. Individual observability integrations and frontend-to-backend routing should be verified against the current deployment configuration.
 
-### Order processing flow
+## Order processing workflow
 
 1. A user submits an order through the frontend or API.
 2. The API Gateway accepts the request and publishes an event to Kafka.
