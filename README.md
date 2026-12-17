@@ -331,10 +331,11 @@ Argo CD provides the GitOps deployment interface for managing the application's 
 
 After Argo CD has been installed, retrieve its initial administrator password from the Kubernetes secret.
 
+```
 kubectl -n argocd get secret argocd-initial-admin-secret \
   -o jsonpath="{.data.password}" | base64 -d
 echo
-
+```
 Run this command in a terminal configured to access the correct EKS cluster, then store in Github Secrets.
 
 ### 4.Run the Observation Actions Script
