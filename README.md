@@ -21,6 +21,7 @@ An event-driven order management platform built to demonstrate cloud-native appl
 - [Ingress and Application Load Balancer (ALB)](#ingress-and-application-load-balancer-alb)
 - [Observability](#observability)
 - [Testing the Application](#testing-the-application)
+- [ArgoCD Dashboards](#argocd-dashboards)
 
 
 ---
@@ -576,6 +577,11 @@ Notifier consumes event
 ```
 
 For a complete integration test, verify the order ID across the logs, independently confirm database persistence, and confirm that the status endpoint returns the actual backend status.
+
+## ArgoCD Dashboards
+<img width="1920" height="1137" alt="argocd 2" src="https://github.com/user-attachments/assets/e9300db7-1a61-4ad0-8f17-ff7310e1cf98" />
+<img width="1920" height="1133" alt="argocd 1" src="https://github.com/user-attachments/assets/d6b16493-fbdb-4e61-9813-d3676ccdd4d1" />
+<img width="1920" height="1082" alt="argocd 3" src="https://github.com/user-attachments/assets/339cd20b-493e-4e68-b939-4c367f67e828" />
 
 **Author:** Ugochi Deborah Ukaegbu  
 **Programme:** AWS Builders Community Programme — Containers Track  
