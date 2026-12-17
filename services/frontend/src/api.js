@@ -31,16 +31,59 @@ export async function createOrder(body) {
   return d.order_id;
 }
 
-export const recentOrders = () => read("orders", []);
+export async function recentOrders() {
+  const r = await fetch("/api/orders");
+
+  if (!r.ok) {
+    throw new Error("Failed to retrieve recent orders");
+  }
+
+  const orders = await r.json();
+
+  return orders.map(o => ({
+    id: o.order_id,
+    item: o.item,
+    qty: o.quantity,
+    customer: o.customer_id,
+    status: o.status,
+    failure_reason: o.failure_reason,
+    at: new Date(o.created_at).getTime()
+  }));
+}
+
+export async function getOrder(id) {
+  const r = await fetch("/api/orders/" + encodeURIComponent(id));
+  const d = await r.json().catch(() => ({}));
+
+  if (!r.ok) {
+    throw new Error(d.message || d.error || "Failed to retrieve order");
+  }
+
+  return {
+    id: d.order_id,
+    item: d.item,
+    qty: d.quantity,
+    customer: d.customer_id,
+    status: d.status,
+    failure_reason: d.failure_reason,
+    at: new Date(d.created_at).getTime()
+  };
+}
 export const saveOrder = o => write("orders", [o, ...recentOrders()].slice(0, 15));
 export const findOrder = id => recentOrders().find(o => o.id === id) || { id, item: "Order", qty: "", customer: "", at: Date.now() };
 
 // Real status when GET /api/orders/{id} returns 200; otherwise a labelled simulation.
 export async function getStatus(o) {
-  try {
-    const r = await fetch("/api/orders/" + encodeURIComponent(o.id));
-    if (r.ok) { const d = await r.json(); return { status: d.status, reason: d.failure_reason, sim: false }; }
-  } catch { /* use simulation */ }
-  const s = (Date.now() - o.at) / 1000, fails = o.id.charCodeAt(0) % 10 === 0;
-  return { status: s < 2 ? "pending" : s < 5 ? "processing" : fails ? "failed" : "completed", reason: "Simulated downstream failure", sim: true };
+  const r = await fetch("/api/orders/" + encodeURIComponent(o.id));
+  const d = await r.json().catch(() => ({}));
+
+  if (!r.ok) {
+    throw new Error(d.message || d.error || "Failed to retrieve order status");
+  }
+
+  return {
+    status: d.status,
+    reason: d.failure_reason,
+    sim: false
+  };
 }

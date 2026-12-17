@@ -1,23 +1,65 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { findOrder, getStatus, money } from "../api.js";
+import { getStatus, money } from "../api.js";
 
 export default function OrderStatus() {
   const { id } = useParams();
-  const [o] = useState(() => findOrder(id));
+  const [o, setO] = useState(null);
+  const [orderError, setOrderError] = useState("");
   const [s, setS] = useState(null);
 
   useEffect(() => {
-    let stop = false, t;
-    const tick = async () => {
-      const r = await getStatus(o);
-      if (stop) return;
-      setS(r);
-      if (r.status === "completed" || r.status === "failed") clearInterval(t);
+    let stop = false;
+    let t;
+
+    async function loadOrder() {
+      try {
+        const order = await getOrder(id);
+
+        if (stop) return;
+        setO(order);
+
+        const refreshStatus = async () => {
+          const result = await getStatus(order);
+
+          if (stop) return;
+          setS(result);
+
+          if (result.status === "completed" || result.status === "failed") {
+            clearInterval(t);
+          }
+        };
+
+        await refreshStatus();
+
+        if (!stop) {
+          t = setInterval(refreshStatus, 2000);
+        }
+      } catch (e) {
+        if (!stop) setOrderError(e.message);
+      }
+    }
+
+    loadOrder();
+
+    return () => {
+      stop = true;
+      clearInterval(t);
     };
-    tick(); t = setInterval(tick, 2000);
-    return () => { stop = true; clearInterval(t); };
-  }, [o]);
+  }, [id]);
+
+  if (orderError) {
+    return (
+      <>
+        <p><Link className="back" to="/">Back to catalog</Link></p>
+        <p className="err">{orderError}</p>
+      </>
+    );
+  }
+
+  if (!o) {
+    return <p>Loading order details...</p>;
+  }
 
   const st = s?.status || "pending", final = st === "completed" || st === "failed";
   const steps = [

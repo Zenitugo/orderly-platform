@@ -9,7 +9,15 @@ export default function Catalog() {
   const [customer, setCustomer] = useState(() => localStorage.getItem("customer") || "cust-001");
   const [busy, setBusy] = useState("");
   const [err, setErr] = useState("");
-  useEffect(() => { getProducts().then(setData); }, []);
+  const [orders, setOrders] = useState([]);
+  const [ordersError, setOrdersError] = useState("");
+  useEffect(() => {
+  getProducts().then(setData);
+
+  recentOrders()
+    .then(setOrders)
+    .catch(e => setOrdersError(e.message));
+}, []);
 
   async function order(p) {
     //const n = Number(qty[p.id] || 1);
@@ -53,8 +61,18 @@ export default function Catalog() {
         <section className="card">
           <h2>Recent orders</h2>
           <div className="list">
-            {recentOrders().length === 0 && <p className="empty">No orders yet. Place one and it will appear here.</p>}
-            {recentOrders().map(o => <Link key={o.id} to={"/orders/" + o.id}>{o.item} × {o.qty}{o.total != null && `, ${money(o.total)}`}<small>{o.id.slice(0, 8)}, {o.customer}</small></Link>)}
+            {ordersError && <p className="err">{ordersError}</p>}
+
+            {!ordersError && orders.length === 0 && (
+              <p className="empty">No orders yet. Place one and it will appear here.</p>
+            )}
+
+            {orders.map(o => (
+              <Link key={o.id} to={"/orders/" + o.id}>
+                {o.item} × {o.qty}
+                <small>{o.id.slice(0, 8)}, {o.customer} — {o.status}</small>
+              </Link>
+            ))}
           </div>
         </section>
       </div>
