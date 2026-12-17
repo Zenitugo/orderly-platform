@@ -17,8 +17,8 @@ An event-driven order management platform built to demonstrate cloud-native appl
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
 - [Deploying to Amazon EKS](#deploying-to-amazon-eks)
-- [GitOps with Argo CD](#gitops-with-argo-cd)
 - [Database and Secrets Management](#database-and-secrets-management)
+- [Ingress and Application Load Balancer (ALB)](#ingress-and-application-load-balancer-alb)
 - [Observability](#observability)
 - [Testing the Application](#testing-the-application)
 
@@ -398,7 +398,7 @@ The database integration requires:
 - Database initialization and schema readiness.
 - Application configuration pointing to the managed database rather than a local Docker Compose hostname.
 
-## Secrets Management Approach
+### Secrets Management Approach
 
 Securely managing application secrets is an important part of the Orderly Platform project. Rather than hardcoding sensitive credentials in application code or configuration files, the project explores integrating AWS services with Kubernetes to manage database credentials securely.
 
