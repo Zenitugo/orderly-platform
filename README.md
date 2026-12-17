@@ -523,8 +523,8 @@ In a second terminal, run:
 curl -X POST http://localhost:8080/orders \
   -H "Content-Type: application/json" \
   -d '{
-    "customer_id": "backend-test-001",
-    "item": "widget",
+    "customer_id": "cust-001",
+    "item": "Led strip",
     "quantity": 5
   }'
 ```
@@ -533,7 +533,7 @@ The API Gateway returns an order identifier and an initial status. For example:
 
 ```json
 {
-  "order_id": "<ORDER_ID>",
+  "order_id": "efe99548-c613-4e12-8a3b-16ee5dc14256",
   "status": "pending"
 }
 ```
