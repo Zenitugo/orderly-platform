@@ -109,22 +109,25 @@ Prometheus now collects frontend Nginx metrics alongside metrics from the backen
 **Testing with Prometheus**
 
 
+<img width="1920" height="1134" alt="observ-prom1" src="https://github.com/user-attachments/assets/272a407f-8a9c-4f9d-887a-96a79219b976" />
 
 **Screenshot 1:  Prometheus Target Health**
 
 Prometheus successfully discovers and scrapes all four Orderly application services: API Gateway, Frontend, Notifier, and Order Worker. Each target displays 1/1 up, confirming successful metric collection from all four endpoints.
 
+<img width="1920" height="1129" alt="observ-prom2" src="https://github.com/user-attachments/assets/9bfe7ddd-4236-4c30-b533-046c221c8df7" />
 
 **Screenshot 2: Nginx Active Connections**
 
 The nginx_connections_active metric displays the number of active connections handled by the Nginx frontend. The graph shows changes in active connections over the selected one-hour period, demonstrating that frontend connection activity is being monitored.
-
+<img width="1920" height="1200" alt="observ-prom3" src="https://github.com/user-attachments/assets/0a7159d9-4f16-4b00-b5e6-95228040df25" />
 
 **Screenshot 3: Total HTTP Requests**
 
 The nginx_http_requests_total counter increases over time, recording the cumulative number of HTTP requests handled by the frontend. This confirms that request activity is being collected by the Nginx Prometheus Exporter.
 
 
+<img width="1920" height="1200" alt="observ-prom4" src="https://github.com/user-attachments/assets/e4ab8eba-87a0-4a65-bea8-928cb539a94c" />
 
 **Screenshot 4: HTTP Request Rate**
 
