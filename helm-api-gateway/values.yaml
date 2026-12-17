@@ -97,3 +97,4 @@ tolerations: []
 affinity: {}
 env:
   KAFKA_BROKERS: "kafka-kafka:9092"
+  ORDER_WORKER_URL: "http://order-worker:8080"
