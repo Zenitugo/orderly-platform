@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { createOrder, getProducts, money, recentOrders, saveOrder } from "../api.js";
+import { createOrder, getProducts, money, recentOrders } from "../api.js";
 
 export default function Catalog() {
   const nav = useNavigate();
@@ -25,8 +25,6 @@ export default function Catalog() {
     setErr(""); setBusy(p.id);
     try {
       const id = await createOrder({ customer_id: customer.trim(), item: p.name, quantity: n });
-      saveOrder({ id, item: p.name, qty: n, price: p.price, total: p.price * n, customer: customer.trim(), at: Date.now() });
-      //saveOrder({ id, item: p.name, qty: n, customer: customer.trim(), at: Date.now() });
       nav("/orders/" + id);
     } catch (e) { setErr(e.message); setBusy(""); }
   }
