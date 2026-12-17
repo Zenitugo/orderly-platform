@@ -21,10 +21,6 @@ An event-driven order management platform built to demonstrate cloud-native appl
 - [Database and Secrets Management](#database-and-secrets-management)
 - [Observability](#observability)
 - [Testing the Application](#testing-the-application)
-- [Troubleshooting and Lessons Learned](#troubleshooting-and-lessons-learned)
-- [Current Status and Future Improvements](#current-status-and-future-improvements)
-- [Demo](#demo)
-- [Blog Post](#blog-post)
 - [Author](#author)
 
 ---
