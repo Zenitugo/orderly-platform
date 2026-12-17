@@ -468,7 +468,8 @@ For detailed implementation notes, configurations, queries, dashboards, and scre
 
 
 
-## Testing the Application through the Terminal
+## Testing the Application
+
 
 ### 1. Port-forward the API Gateway
 
