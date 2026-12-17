@@ -2,13 +2,13 @@ package handlers
 
 import (
 	"encoding/json"
+	"github.com/google/uuid"
+	"github.com/prometheus/client_golang/prometheus"
+	"io"
 	"log/slog"
 	"net/http"
 	"strings"
 	"time"
-
-	"github.com/google/uuid"
-	"github.com/prometheus/client_golang/prometheus"
 
 	"github.com/orderly/api-gateway/internal/kafka"
 	"github.com/orderly/api-gateway/internal/logger"
@@ -32,12 +32,21 @@ func init() {
 
 // OrderHandler holds dependencies needed to handle order-related requests.
 type OrderHandler struct {
-	producer *kafka.Producer
-	log      *slog.Logger
+	producer       *kafka.Producer
+	log            *slog.Logger
+	OrderWorkerURL string
+	httpClient     *http.Client
 }
 
-func NewOrderHandler(producer *kafka.Producer, log *slog.Logger) *OrderHandler {
-	return &OrderHandler{producer: producer, log: log}
+func NewOrderHandler(producer *kafka.Producer, log *slog.Logger, orderWorkerURL string) *OrderHandler {
+	return &OrderHandler{
+		producer:       producer,
+		log:            log,
+		OrderWorkerURL: strings.TrimRight(orderWorkerURL, "/"),
+		httpClient: &http.Client{
+			Timeout: 5 * time.Second,
+		},
+	}
 }
 
 // CreateOrder handles POST /orders. It validates the request, publishes an
@@ -88,15 +97,62 @@ func (h *OrderHandler) CreateOrder(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+// ListOrders handles GET /orders by retrieving all orders from order-worker.
+func (h *OrderHandler) ListOrders(w http.ResponseWriter, r *http.Request) {
+	url := h.OrderWorkerURL + "/orders"
+
+	req, err := http.NewRequestWithContext(r.Context(), http.MethodGet, url, nil)
+	if err != nil {
+		h.log.Error("failed to create order query request", "error", err)
+		writeError(w, http.StatusInternalServerError, "failed to retrieve orders")
+		return
+	}
+
+	resp, err := h.httpClient.Do(req)
+	if err != nil {
+		h.log.Error("order-worker request failed", "error", err)
+		writeError(w, http.StatusBadGateway, "order service unavailable")
+		return
+	}
+	defer resp.Body.Close()
+
+	w.Header().Set("Content-Type", resp.Header.Get("Content-Type"))
+	w.WriteHeader(resp.StatusCode)
+
+	if _, err := io.Copy(w, resp.Body); err != nil {
+		h.log.Error("failed to forward order response", "error", err)
+	}
+}
+
 // GetOrder handles GET /orders/{id}. api-gateway doesn't own order state —
 // order-worker does — so for now this returns a clear "not here" response.
 // Once order-worker exposes a query API, this will proxy to it.
+// GetOrder handles GET /orders/{id} by retrieving an order from order-worker.
 func (h *OrderHandler) GetOrder(w http.ResponseWriter, r *http.Request) {
 	orderID := r.PathValue("id")
-	writeJSON(w, http.StatusNotImplemented, map[string]string{
-		"order_id": orderID,
-		"message":  "order status queries are served by order-worker; not wired up yet",
-	})
+	url := h.OrderWorkerURL + "/orders/" + orderID
+
+	req, err := http.NewRequestWithContext(r.Context(), http.MethodGet, url, nil)
+	if err != nil {
+		h.log.Error("failed to create order query request", "error", err)
+		writeError(w, http.StatusInternalServerError, "failed to retrieve order")
+		return
+	}
+
+	resp, err := h.httpClient.Do(req)
+	if err != nil {
+		h.log.Error("order-worker request failed", "order_id", orderID, "error", err)
+		writeError(w, http.StatusBadGateway, "order service unavailable")
+		return
+	}
+	defer resp.Body.Close()
+
+	w.Header().Set("Content-Type", resp.Header.Get("Content-Type"))
+	w.WriteHeader(resp.StatusCode)
+
+	if _, err := io.Copy(w, resp.Body); err != nil {
+		h.log.Error("failed to forward order response", "order_id", orderID, "error", err)
+	}
 }
 
 // Healthz is a liveness probe: is the process running at all.

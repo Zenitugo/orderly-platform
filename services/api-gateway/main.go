@@ -44,7 +44,7 @@ func main() {
 	producer := kafka.NewProducer(cfg.KafkaBrokers, cfg.KafkaTopicOrders)
 	defer producer.Close()
 
-	orderHandler := handlers.NewOrderHandler(producer, log)
+	orderHandler := handlers.NewOrderHandler(producer, log, cfg.OrderWorkerURL)
 
 	// --- Routes ---
 	mux := http.NewServeMux()
@@ -52,6 +52,7 @@ func main() {
 	mux.Handle("GET /metrics", promhttp.Handler())
 	mux.HandleFunc("POST /orders", orderHandler.CreateOrder)
 	mux.HandleFunc("GET /orders/{id}", orderHandler.GetOrder)
+	mux.HandleFunc("GET /orders", orderHandler.ListOrders)
 
 	// otelhttp wraps every request in a span automatically, named after the
 	// route pattern, and propagates trace context from incoming headers.
