@@ -7,9 +7,6 @@ name: Observability
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Platform"]        
-    types: [completed]
 
 permissions:
   contents: read
