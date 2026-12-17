@@ -61,17 +61,38 @@ flowchart TD
     U[User] --> F[Frontend]
     U2[CLI / API Client] --> G[API Gateway]
     F --> G
+
     G --> K1[Kafka: orders.created]
     K1 --> W[Order Worker]
     W --> DB[(PostgreSQL)]
     W --> K2[Kafka: orders.completed]
     K2 --> N[Notifier]
 
-    W -.-> O[OpenTelemetry Collector]
-    G -.-> O
-    N -.-> O
-    O -.-> P[Prometheus / Grafana / ELK / Tracing]
-```
+    subgraph Observability
+        O[OpenTelemetry Collector]
+        P[Prometheus]
+        GR[Grafana]
+        E[Elasticsearch]
+        L[Logstash]
+        K[Kibana]
+        J[Jaeger]
+    end
+
+    G -. Telemetry .-> O
+    W -. Telemetry .-> O
+    N -. Telemetry .-> O
+
+    O -. Metrics export, if configured .-> P
+    P --> GR
+
+    G -. Logs .-> L
+    W -. Logs .-> L
+    N -. Logs .-> L
+    L --> E
+    E --> K
+
+    O -. Traces, if configured .-> J
+  ```
 
 The diagram represents the intended architecture. Individual observability integrations and frontend-to-backend routing should be verified against the current deployment configuration.
 
