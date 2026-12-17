@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getStatus, money } from "../api.js";
+import { getOrder, getStatus, money } from "../api.js";
 
 export default function OrderStatus() {
   const { id } = useParams();
