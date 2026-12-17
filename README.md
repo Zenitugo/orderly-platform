@@ -19,9 +19,9 @@ An event-driven order management platform built to demonstrate cloud-native appl
 - [Deploying to Amazon EKS](#deploying-to-amazon-eks)
 - [GitOps with Argo CD](#gitops-with-argo-cd)
 - [Database and Secrets Management](#database-and-secrets-management)
-- [Observability](#observability)
+- [Observability](docs/)
 - [Testing the Application](#testing-the-application)
-- [Author](#author)
+
 
 ---
 
