@@ -99,8 +99,7 @@ No public exposure of Prometheus is needed.
 ### Kubernetes Cluster Overview
 Shows overall CPU and memory usage across the cluster, plus resource trends. Useful for spotting cluster-wide pressure.
 
-Step 1: Open the dashboard
-In Grafana:
+**In Grafana:**
 1. Open Dashboards.
 2. Find Kubernetes / Compute Resources / Cluster.
 3. Open it.
@@ -114,15 +113,14 @@ In Grafana:
 
 The Kubernetes Cluster dashboard provides a consolidated view of cluster resource consumption, including CPU and memory utilisation, resource requests and limits, namespace-level memory consumption, and network traffic. These metrics help assess infrastructure capacity and identify workloads that may require resource optimisation.
 
+### Orderly Namespace (Pods)
 
-
-
-3. Orderly Namespace (Pods)Focuses on the orderly namespace. Lets you see resource consumption for:
-Frontend
-API Gateway
-Notifier
-Order Worker
-Kafka
+Focuses on the orderly namespace. Lets you see resource consumption for:
+- Frontend
+- API Gateway
+- Notifier
+- Order Worker
+- Kafka
 Helpful when you want to know which workload is using the most CPU or memory.
 
 
