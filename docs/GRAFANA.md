@@ -96,14 +96,28 @@ No public exposure of Prometheus is needed.
 
 ## Dashboards Currently in Use
 
-1. Kubernetes Cluster Overview
+### Kubernetes Cluster Overview
 Shows overall CPU and memory usage across the cluster, plus resource trends. Useful for spotting cluster-wide pressure.
 
+Step 1: Open the dashboard
+In Grafana:
+1. Open Dashboards.
+2. Find Kubernetes / Compute Resources / Cluster.
+3. Open it.
+4. Set the time range to Last 1 hour.
+5. Set refresh to 30 seconds, if available.
+   
+**Screenshots**
+<img width="1920" height="1147" alt="observ-graf1" src="https://github.com/user-attachments/assets/5f84daea-f264-4721-bace-b85a7d9022ab" />
+
+<img width="1920" height="1027" alt="observ-graf2" src="https://github.com/user-attachments/assets/057bab06-617b-4739-93b3-050ec809c0ec" />
+
+The Kubernetes Cluster dashboard provides a consolidated view of cluster resource consumption, including CPU and memory utilisation, resource requests and limits, namespace-level memory consumption, and network traffic. These metrics help assess infrastructure capacity and identify workloads that may require resource optimisation.
 
 
 
 
-2. Orderly Namespace (Pods)Focuses on the orderly namespace. Lets you see resource consumption for:
+3. Orderly Namespace (Pods)Focuses on the orderly namespace. Lets you see resource consumption for:
 Frontend
 API Gateway
 Notifier
@@ -113,7 +127,7 @@ Helpful when you want to know which workload is using the most CPU or memory.
 
 
 
-3. Frontend (Nginx)
+4. Frontend (Nginx)
 Uses metrics from the Nginx Prometheus Exporter:
 
     | Metric | What it shows |
@@ -125,7 +139,7 @@ Gives a clear picture of frontend traffic and connection activity.
 
 
 
-4. Application Metrics
+5. Application Metrics
 Custom metrics exposed by the Orderly services:
 
     | Metric | Meaning |
