@@ -78,7 +78,7 @@ Prometheus itself was healthy from the start (1/1 ready, reconciled, available).
 ## Frontend Monitoring (Nginx Prometheus Exporter)
 The backend services already exposed metrics. The frontend was different; it only served static content through Nginx, so it had no application-level /metrics endpoint.
 
-**Solution**: `add the Nginx Prometheus Exporter as a sidecar.`
+**Solution**: `Added the Nginx Prometheus Exporter as a sidecar container within the frontend deployment.`
 
 ### How it works
 1. Nginx exposes basic stats via the stub_status module on port 8080.
