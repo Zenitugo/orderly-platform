@@ -5,7 +5,7 @@ grafana:
     workload: observability
   resources:
     requests:
-      cpu: 50m
+      cpu: 100m
       memory: 128Mi
     limits:
       memory: 256Mi
