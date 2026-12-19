@@ -16,6 +16,7 @@ on:
       - 'terraform/**'
       - '.github/workflows/infra.yml'
       - 'README.md'
+      - 'docs/**'
   pull_request:
     branches: [ master ]
     paths-ignore:
@@ -29,6 +30,7 @@ on:
       - '.github/workflows/platform-setup.yml'
       - 'terraform/**'
       - '.github/workflows/infra.yml'
+      - 'docs/**'
       - 'README.md'    
   workflow_dispatch:     #This makes me run the script manually. This is a project so I have to delete infra. 
                          # When I create it back i need the whole script to run.
