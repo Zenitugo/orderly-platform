@@ -115,14 +115,30 @@ The Kubernetes Cluster dashboard provides a consolidated view of cluster resourc
 
 ### Orderly Namespace (Pods)
 
-Focuses on the orderly namespace. Lets you see resource consumption for:
-- Frontend
+### Orderly Namespace Dashboard
+
+This dashboard focuses on the pods running in the `orderly` namespace. It shows CPU and memory usage for each service separately, so you can quickly see which workloads are consuming more resources than others.
+
+It also includes network metrics — receive/transmit bandwidth, packet rates, and dropped packets — which helps when you need to understand communication patterns between services.
+
+The views cover:
+
 - API Gateway
+- Frontend
+- Kafka
 - Notifier
 - Order Worker
-- Kafka
-Helpful when you want to know which workload is using the most CPU or memory.
 
+**Screenshots:**
+CPU Utilisation by Pod
+<img width="1920" height="799" alt="observ-graf3" src="https://github.com/user-attachments/assets/e77c17eb-18ea-45d5-9995-a121361d58f8" />
+
+
+Memory Utilisation by Pod
+<img width="1920" height="811" alt="observ-graf4" src="https://github.com/user-attachments/assets/d4347d65-bdee-4206-8783-7d41cdac7276" />
+
+Network Activity by Pod
+<img width="1920" height="1047" alt="observ-graf5" src="https://github.com/user-attachments/assets/cd54f2e6-ac02-4092-ae3c-6a3eebe34e15" />
 
 
 4. Frontend (Nginx)
