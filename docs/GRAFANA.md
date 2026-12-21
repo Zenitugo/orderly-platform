@@ -172,23 +172,29 @@ Uses the 5-minute rate to show how busy the frontend is right now. This is more 
 
 Together these panels give a practical view of frontend load and activity, sitting alongside the Kubernetes resource metrics.
 
+### Application Metrics
 
-5. Application Metrics
-Custom metrics exposed by the Orderly services:
+In addition to infrastructure and frontend metrics, the Orderly services expose a few custom application metrics. These give visibility into actual business activity; orders, notifications, and Kafka errors.
 
-    | Metric | Meaning |
-    | --- | --- |
-    | orders_created_total | Total orders created |
-    | orders_rejected_total | Total rejected orders |
-    | order_processing_seconds_count | Order processing observations |
-    | notification_send_seconds_count | Notification send observations |
-    | kafka_consume_errors_total | Kafka consumption errors |
-These give insight into business activity and potential issues in the order/notification flow.
+**Metrics currently exposed:**
 
+| Service       | Metric                          | Type      | What it tracks                          |
+|---------------|---------------------------------|-----------|-----------------------------------------|
+| API Gateway   | `orders_created_total`          | Counter   | Total orders created                    |
+| API Gateway   | `orders_rejected_total`         | Counter   | Total orders rejected                   |
+| Order Worker  | `order_processing_seconds`      | Histogram | Duration of order processing            |
+| Notifier      | `notification_send_seconds`     | Histogram | Duration of notification sending        |
+| Kafka         | `kafka_consume_errors_total`    | Counter   | Errors while consuming Kafka messages   |
 
+**Useful queries in Grafana**
 
-
-
+```promql
+orders_created_total
+orders_rejected_total
+order_processing_seconds_count
+notification_send_seconds_count
+kafka_consume_errors_total
+```
 
 ## What This Gives Us
 - Clear view of cluster and namespace resource usage
