@@ -115,8 +115,6 @@ The Kubernetes Cluster dashboard provides a consolidated view of cluster resourc
 
 ### Orderly Namespace (Pods)
 
-### Orderly Namespace Dashboard
-
 This dashboard focuses on the pods running in the `orderly` namespace. It shows CPU and memory usage for each service separately, so you can quickly see which workloads are consuming more resources than others.
 
 It also includes network metrics — receive/transmit bandwidth, packet rates, and dropped packets — which helps when you need to understand communication patterns between services.
@@ -141,16 +139,38 @@ Network Activity by Pod
 <img width="1920" height="1047" alt="observ-graf5" src="https://github.com/user-attachments/assets/cd54f2e6-ac02-4092-ae3c-6a3eebe34e15" />
 
 
-4. Frontend (Nginx)
-Uses metrics from the Nginx Prometheus Exporter:
+### Frontend Monitoring
 
-    | Metric | What it shows |
-    | --- | --- |
-    | nginx_connections_active | Current active connections |
-    | nginx_http_requests_total | Cumulative HTTP requests |
-    | rate(nginx_http_requests_total[5m]) | Request rate over 5 minutes |
-Gives a clear picture of frontend traffic and connection activity.
+The frontend is monitored through the Nginx Prometheus exporter. Prometheus scrapes the metrics, and Grafana displays them so you can see connection activity and request traffic over time.
 
+**Metrics in use:**
+
+| Metric | What it shows |
+|--------|---------------|
+| `nginx_connections_active` | Current number of active client connections |
+| `nginx_http_requests_total` | Total HTTP requests handled by Nginx (cumulative) |
+| `rate(nginx_http_requests_total[5m])` | Average requests per second over the last 5 minutes |
+
+**Active Nginx Connections**  
+Shows how many connections Nginx is currently handling. Useful for spotting sudden spikes or drops in client traffic.
+
+<img width="1920" height="1035" alt="observ-graf6" src="https://github.com/user-attachments/assets/5c0b8169-1fa1-4af9-9771-02e8a5286114" />
+
+
+**Total HTTP Requests**  
+A running counter of every request the frontend has processed. It only goes up, so it gives a clear sense of overall traffic volume.
+
+
+<img width="1920" height="992" alt="observ-graf7" src="https://github.com/user-attachments/assets/36909b66-793f-4f32-b08a-5fd41b828c1e" />
+
+
+**HTTP Request Rate**  
+Uses the 5-minute rate to show how busy the frontend is right now. This is more useful than the raw counter when you want to see traffic patterns change over time.
+
+<img width="1920" height="1051" alt="observ-graf8" src="https://github.com/user-attachments/assets/188b0f86-4816-418f-8c4b-30cdd4e1ef21" />
+
+
+Together these panels give a practical view of frontend load and activity, sitting alongside the Kubernetes resource metrics.
 
 
 5. Application Metrics
